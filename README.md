@@ -5,7 +5,6 @@ A static all-black portfolio site (HTML, CSS, JavaScript). No build step. Hosted
 ## Files (all in the main folder)
 
 - `index.html`, `style.css`, `script.js` — the website
-- `profile.jpg` — your photo
 - `Vaishnavi_HP_Resume.pdf` — your resume (used by the Resume buttons)
 
 ## Add your GitHub and LinkedIn

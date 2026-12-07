@@ -16,6 +16,43 @@ const CONFIG = {
    ========================================================== */
 const PROJECTS = [
   {
+    year: "2026",
+    title: "Asset Desk",
+    subtitle: "AI-Assisted Hardware Asset Management App",
+    visual: "assetdesk",
+    image: "",
+    badge: "Human-in-the-loop AI",
+    description:
+      "A full-stack app for browsing and fixing messy device records, with an AI assistant that proposes corrections for a person to approve.",
+    tags: ["Python", "FastAPI", "Node.js", "REST APIs", "LLM API", "Docker Compose"],
+    highlights: [
+      "Browse, search, filter, sort and edit 300 messy device records through a FastAPI back end with pagination, input validation, status and country summaries, and automated tests",
+      "AI data-quality assistant flags duplicate or missing serials, inconsistent country and status values, and invalid warranty dates, then returns schema-validated JSON fixes with a reason and confidence",
+      "Every suggestion is approved or rejected by a person, so nothing changes without approval",
+      "Mock mode, timeout and bad-output handling, environment-based secrets, and one-command docker compose up with the data preloaded"
+    ],
+    github: "",
+    demo: ""
+  },
+  {
+    year: "2026",
+    title: "EnterpriseAI Platform",
+    subtitle: "Multi-Modal AI Backend",
+    visual: "enterprise",
+    image: "",
+    badge: "",
+    description:
+      "An AI backend that answers questions over uploaded PDFs and uses a multi-tool agent to search, calculate and summarise.",
+    tags: ["Python", "FastAPI", "LangGraph", "ChromaDB", "Groq (Llama 3.3 70B)", "Sentence Transformers"],
+    highlights: [
+      "RAG pipeline that ingests PDFs, generates embeddings and serves semantic document Q&A using ChromaDB",
+      "Multi-tool LangGraph agent (ReAct) that chains search, calculation and summarisation",
+      "Llama 3.3 70B via Groq for LLM inference, with every API endpoint secured by API key authentication"
+    ],
+    github: "",
+    demo: ""
+  },
+  {
     year: "2025",
     title: "MoodBot",
     subtitle: "AI-Powered Emotion Detection Chatbot",
@@ -68,29 +105,48 @@ const PROJECTS = [
     ],
     github: "",
     demo: ""
-  },
-  {
-    year: "2026",
-    title: "Pixel OS Portfolio",
-    subtitle: "Interactive Retro macOS-Style Website",
-    visual: "pixel",
-    image: "",
-    badge: "",
-    description:
-      "An interactive retro macOS-style portfolio with draggable windows, a boot screen and custom pixel art.",
-    tags: ["JavaScript", "HTML", "CSS"],
-    highlights: [
-      "Draggable windows, a boot screen and custom pixel art",
-      "8-bit sound effects and a hidden \"Rejected Concepts\" easter egg"
-    ],
-    github: "",
-    demo: "https://pixel-portfolio-154.preview.emergentagent.com"
   }
 ];
 
 /* ---------- Inline illustrations (used when no screenshot is set) ---------- */
 const FRAME = `<rect width="320" height="180" fill="#08080b"/>`;
 const VISUALS = {
+  enterprise: `<svg viewBox="0 0 320 180" role="img" aria-label="PDF to vector store to agent to answer">${FRAME}
+    <rect x="18" y="58" width="44" height="58" rx="6" fill="#101015" stroke="#9ba8ff"/>
+    <path d="M50 58v12h12" fill="none" stroke="#9ba8ff"/>
+    <text x="40" y="94" text-anchor="middle" fill="#c7cdff" font-size="10" font-family="monospace">PDF</text>
+    <path d="M66 87h22" stroke="#34343f" stroke-width="2"/><path d="M84 82l6 5-6 5" fill="none" stroke="#9ba8ff" stroke-width="2"/>
+    <ellipse cx="116" cy="72" rx="20" ry="7" fill="#101015" stroke="#c4b5fd"/>
+    <path d="M96 72v30c0 4 9 7 20 7s20-3 20-7V72" fill="#101015" stroke="#c4b5fd"/>
+    <ellipse cx="116" cy="87" rx="20" ry="7" fill="none" stroke="#c4b5fd" opacity=".5"/>
+    <text x="116" y="126" text-anchor="middle" fill="#ddd6fe" font-size="9" font-family="monospace">ChromaDB</text>
+    <path d="M140 87h22" stroke="#34343f" stroke-width="2"/><path d="M158 82l6 5-6 5" fill="none" stroke="#9ba8ff" stroke-width="2"/>
+    <rect x="168" y="48" width="70" height="80" rx="10" fill="#14141b" stroke="#9ba8ff"/>
+    <text x="203" y="66" text-anchor="middle" fill="#9ba8ff" font-size="9" font-family="monospace">AGENT</text>
+    <g fill="#1a1c33" stroke="#34343f"><rect x="178" y="74" width="50" height="14" rx="4"/><rect x="178" y="92" width="50" height="14" rx="4"/><rect x="178" y="110" width="50" height="10" rx="4"/></g>
+    <g fill="#c4b5fd"><circle cx="186" cy="81" r="2.5"/><circle cx="186" cy="99" r="2.5"/><circle cx="186" cy="115" r="2.5"/></g>
+    <path d="M242 87h20" stroke="#34343f" stroke-width="2"/><path d="M258 82l6 5-6 5" fill="none" stroke="#9ba8ff" stroke-width="2"/>
+    <rect x="268" y="66" width="38" height="42" rx="10" fill="#1a1c33" stroke="#9ba8ff"/>
+    <rect x="276" y="76" width="22" height="4" rx="2" fill="#9ba8ff"/><rect x="276" y="86" width="16" height="4" rx="2" fill="#9ba8ff" opacity=".6"/><rect x="276" y="96" width="20" height="4" rx="2" fill="#9ba8ff" opacity=".6"/>
+  </svg>`,
+  assetdesk: `<svg viewBox="0 0 320 180" role="img" aria-label="Device table with an AI suggestion awaiting approval">${FRAME}
+    <rect x="22" y="22" width="170" height="136" rx="10" fill="#101015" stroke="#26262f"/>
+    <rect x="22" y="22" width="170" height="20" rx="10" fill="#1a1c33"/>
+    <g fill="#34343f"><rect x="32" y="29" width="30" height="5" rx="2.5"/><rect x="84" y="29" width="30" height="5" rx="2.5"/><rect x="142" y="29" width="30" height="5" rx="2.5"/></g>
+    <g fill="#26262f"><rect x="32" y="54" width="28" height="5" rx="2.5"/><rect x="84" y="54" width="36" height="5" rx="2.5"/><rect x="142" y="54" width="34" height="5" rx="2.5"/>
+    <rect x="32" y="74" width="28" height="5" rx="2.5"/><rect x="84" y="74" width="30" height="5" rx="2.5"/>
+    <rect x="32" y="114" width="28" height="5" rx="2.5"/><rect x="84" y="114" width="40" height="5" rx="2.5"/><rect x="142" y="114" width="26" height="5" rx="2.5"/>
+    <rect x="32" y="134" width="28" height="5" rx="2.5"/><rect x="84" y="134" width="32" height="5" rx="2.5"/><rect x="142" y="134" width="36" height="5" rx="2.5"/></g>
+    <rect x="26" y="88" width="162" height="18" rx="5" fill="#1a1c33" stroke="#9ba8ff"/>
+    <rect x="32" y="95" width="28" height="5" rx="2.5" fill="#9ba8ff"/><rect x="84" y="95" width="34" height="5" rx="2.5" fill="#c4b5fd"/><rect x="142" y="95" width="30" height="5" rx="2.5" fill="#ff5a7a" opacity=".8"/>
+    <rect x="204" y="40" width="96" height="100" rx="12" fill="#14141b" stroke="#34343f"/>
+    <text x="216" y="60" fill="#9ba8ff" font-size="9" font-family="monospace">AI SUGGESTION</text>
+    <rect x="216" y="70" width="70" height="5" rx="2.5" fill="#6b6b7c"/><rect x="216" y="81" width="50" height="5" rx="2.5" fill="#6b6b7c" opacity=".6"/>
+    <rect x="216" y="94" width="44" height="8" rx="4" fill="#1a1c33" stroke="#c4b5fd"/>
+    <rect x="216" y="112" width="34" height="18" rx="6" fill="#9ba8ff"/><rect x="256" y="112" width="34" height="18" rx="6" fill="none" stroke="#34343f"/>
+    <path d="M227 121l4 4 7-8" fill="none" stroke="#08080b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M268 118l10 8M278 118l-10 8" stroke="#6b6b7c" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
   moodbot: `<svg viewBox="0 0 320 180" role="img" aria-label="Face scan with chat reply">${FRAME}
     <g stroke="#9ba8ff" stroke-width="2" fill="none"><path d="M44 40v-14h14"/><path d="M146 40v-14h-14"/><path d="M44 140v14h14"/><path d="M146 140v14h-14"/></g>
     <ellipse cx="95" cy="90" rx="30" ry="38" fill="none" stroke="#3b3b4a" stroke-width="2"/>
@@ -119,17 +175,6 @@ const VISUALS = {
     <rect x="226" y="80" width="6" height="20" rx="2" fill="#c4b5fd"/>
     <g fill="#ff5a7a"><rect x="120" y="86" width="6" height="8"><animate attributeName="opacity" values="1;0.1;1" dur="1.2s" repeatCount="indefinite"/></rect><rect x="150" y="86" width="6" height="8"><animate attributeName="opacity" values="0.1;1;0.1" dur="1.2s" repeatCount="indefinite"/></rect><rect x="180" y="86" width="6" height="8"><animate attributeName="opacity" values="1;0.1;1" dur="1.2s" repeatCount="indefinite"/></rect></g>
     <g fill="#9ba8ff" opacity=".55"><rect x="40" y="140" width="10" height="10"/><rect x="54" y="140" width="10" height="10" opacity=".4"/><rect x="68" y="140" width="10" height="10"/><rect x="250" y="140" width="10" height="10"/><rect x="264" y="140" width="10" height="10" opacity=".4"/><rect x="278" y="140" width="10" height="10"/></g>
-  </svg>`,
-  pixel: `<svg viewBox="0 0 320 180" role="img" aria-label="Retro desktop window">${FRAME}
-    <rect x="46" y="28" width="170" height="108" fill="#101015" stroke="#c4b5fd" stroke-width="2"/>
-    <rect x="46" y="28" width="170" height="16" fill="#1a1c33"/>
-    <g fill="#c4b5fd"><rect x="54" y="33" width="6" height="6"/><rect x="64" y="33" width="6" height="6"/><rect x="74" y="33" width="6" height="6"/></g>
-    <g fill="#34343f"><rect x="60" y="58" width="100" height="6"/><rect x="60" y="72" width="130" height="6"/><rect x="60" y="86" width="84" height="6"/></g>
-    <rect x="60" y="104" width="30" height="16" fill="#9ba8ff"/>
-    <rect x="150" y="62" width="130" height="86" fill="#14141b" stroke="#9ba8ff" stroke-width="2"/>
-    <rect x="150" y="62" width="130" height="14" fill="#1a1c33"/>
-    <g fill="#9ba8ff"><rect x="158" y="66" width="5" height="5"/><rect x="167" y="66" width="5" height="5"/></g>
-    <g fill="#c4b5fd"><rect x="196" y="96" width="8" height="8"/><rect x="212" y="96" width="8" height="8"/><rect x="196" y="116" width="24" height="6"/></g>
   </svg>`
 };
 
@@ -190,15 +235,6 @@ PROJECTS.forEach((p, i) => {
     });
   }
 });
-
-// Profile photo fallback (shows initials if profile.jpg is missing).
-const img = document.getElementById("profileImg");
-if (img) {
-  const frame = img.closest(".photo");
-  const showFallback = () => frame.classList.add("no-photo");
-  img.addEventListener("error", showFallback);
-  if (img.complete && img.naturalWidth === 0) showFallback();
-}
 
 // Mobile menu.
 const toggle = document.getElementById("navToggle");
